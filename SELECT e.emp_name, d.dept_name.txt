@@ -1,0 +1,129 @@
+SELECT e.emp_name, d.dept_name
+FROM employees e
+INNER JOIN departments d ON e.dept_id = d.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Ravi     | IT        |
+| Priya    | HR        |
+| Arjun    | IT        |
+| Sneha    | Sales     |
++----------+-----------+
+4 rows in set
+
+SELECT e.emp_id, e.emp_name, d.dept_name
+FROM employees e
+INNER JOIN departments d ON e.dept_id = d.dept_id;
++--------+----------+-----------+
+| emp_id | emp_name | dept_name |
++--------+----------+-----------+
+|    101 | Ravi     | IT        |
+|    102 | Priya    | HR        |
+|    103 | Arjun    | IT        |
+|    104 | Sneha    | Sales     |
++--------+----------+-----------+
+4 rows in set
+
+SELECT e.emp_id, e.emp_name, d.dept_name
+FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.dept_id;
++--------+----------+-----------+
+| emp_id | emp_name | dept_name |
++--------+----------+-----------+
+|    101 | Ravi     | IT        |
+|    102 | Priya    | HR        |
+|    103 | Arjun    | IT        |
+|    104 | Sneha    | Sales     |
+|    105 | Kiran    | NULL      |
++--------+----------+-----------+
+5 rows in set
+
+SELECT e.emp_name, d.dept_name
+FROM employees e
+RIGHT JOIN departments d ON e.dept_id = d.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Ravi     | IT        |
+| Arjun    | IT        |
+| Priya    | HR        |
+| NULL     | Finance   |
+| Sneha    | Sales     |
++----------+-----------+
+5 rows in set
+
+SELECT emp_id, emp_name
+FROM employees
+WHERE dept_id IS NULL;
++--------+----------+
+| emp_id | emp_name |
++--------+----------+
+|    105 | Kiran    |
++--------+----------+
+1 row in set
+
+SELECT d.dept_name, p.project_name
+FROM departments d
+INNER JOIN projects p ON d.dept_id = p.dept_id;
++-----------+--------------------+
+| dept_name | project_name       |
++-----------+--------------------+
+| IT        | CRM System         |
+| HR        | Recruitment Portal |
+| Finance   | Payroll System     |
+| Sales     | Sales Dashboard    |
++-----------+--------------------+
+4 rows in set
+
+SELECT p.project_name, d.dept_name
+FROM projects p
+LEFT JOIN departments d ON p.dept_id = d.dept_id;
++--------------------+-----------+
+| project_name       | dept_name |
++--------------------+-----------+
+| CRM System         | IT        |
+| Recruitment Portal | HR        |
+| Payroll System     | Finance   |
+| Sales Dashboard    | Sales     |
+| Inventory App      | NULL      |
++--------------------+-----------+
+5 rows in set
+
+SELECT e.emp_name, d.dept_name, p.project_name
+FROM employees e
+INNER JOIN departments d ON e.dept_id = d.dept_id
+INNER JOIN projects p ON d.dept_id = p.dept_id;
++----------+-----------+--------------------+
+| emp_name | dept_name | project_name       |
++----------+-----------+--------------------+
+| Ravi     | IT        | CRM System         |
+| Arjun    | IT        | CRM System         |
+| Priya    | HR        | Recruitment Portal |
+| Sneha    | Sales     | Sales Dashboard    |
++----------+-----------+--------------------+
+4 rows in set
+
+SELECT d.dept_id, d.dept_name
+FROM departments d
+LEFT JOIN employees e ON d.dept_id = e.dept_id
+WHERE e.emp_id IS NULL;
++---------+-----------+
+| dept_id | dept_name |
++---------+-----------+
+|       3 | Finance   |
++---------+-----------+
+1 row in set
+
+SELECT e.emp_id, e.emp_name AS employee, m.emp_name AS manager
+FROM employees e
+LEFT JOIN employees m ON e.manager_id = m.emp_id;
++--------+----------+---------+
+| emp_id | employee | manager |
++--------+----------+---------+
+|    101 | Ravi     | NULL    |
+|    102 | Priya    | Ravi    |
+|    103 | Arjun    | Ravi    |
+|    104 | Sneha    | Ravi    |
+|    105 | Kiran    | NULL    |
++--------+----------+---------+
+5 rows in set
